@@ -77,7 +77,7 @@ LATA |= digit_select[position];
     while (ADCON0bits.GO == 1) { }
     raw = (unsigned int)ADRESH * 256u + ADRESL;
     celsius10 = (unsigned int)
-      (((unsigned long)raw * 5000UL + 512UL) / 1024UL);
+      (((unsigned long)raw * 3300UL + 512UL) / 1024UL);  // 3300 = 3.3V | Could declare a variable to switch it.
     fahrenheit10 = (unsigned int)
       (((unsigned long)celsius10 * 9UL + 2UL) / 5UL + 320UL);
     value = celsius10; // Show Celsius x10
